@@ -1,0 +1,11 @@
+App(
+    appid="smart_hid",
+    name="Smart HID",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="smart_hid_app",
+    stack_size=4 * 1024,
+    fap_category="Tools",
+    fap_description="USB and Bluetooth keyboard and mouse remote",
+    fap_version="1.0",
+    fap_libs=["ble_profile"],
+)
