@@ -31,6 +31,7 @@ jobs:
       - name: Upload .fap
         uses: actions/upload-artifact@v4
         with:
+        sdk-hw-target: f7
           name: bt_shortcuts-unleashed-${{ env.FW_VERSION }}
           path: ${{ steps.build.outputs.fap-dir }}/*.fap
           if-no-files-found: error
