@@ -1,0 +1,13 @@
+App(
+    appid="bt_shortcuts",
+    name="BT Shortcuts",
+    apptype=FlipperAppType.EXTERNAL,
+    entry_point="bt_shortcuts_app",
+    stack_size=4 * 1024,
+    sources=["bt_shortcuts.c"],
+    fap_libs=["ble_profile"],
+    fap_category="Bluetooth",
+    fap_icon="bt_shortcuts.png",
+    fap_version="1.0",
+    fap_description="Bluetooth keyboard shortcut launcher with arrow-key and mouse modes",
+)
