@@ -26,12 +26,12 @@ jobs:
         id: build
         uses: flipperdevices/flipperzero-ufbt-action@v0.1.4
         with:
+          sdk-hw-target: f7
           sdk-url: https://github.com/DarkFlippers/unleashed-firmware/releases/download/unlshd-${{ env.FW_VERSION }}/flipper-z-f7-sdk-unlshd-${{ env.FW_VERSION }}.zip
 
       - name: Upload .fap
         uses: actions/upload-artifact@v4
         with:
-        sdk-hw-target: f7
           name: bt_shortcuts-unleashed-${{ env.FW_VERSION }}
           path: ${{ steps.build.outputs.fap-dir }}/*.fap
           if-no-files-found: error
