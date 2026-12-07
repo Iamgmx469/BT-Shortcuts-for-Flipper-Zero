@@ -49,5 +49,10 @@ Shortcuts are plain text in `SD Card/apps_data/bt_shortcuts/shortcuts.txt`. Edit
 
 `shortcuts.txt` in this folder is an optional sample.
 
-## Build (FlipperFAP site)
-Upload these files to the **root** of a GitHub repo (no subfolders): `application.fam`, `bt_shortcuts.c`, `bt_shortcuts.png`, `README.md`, `shortcuts.txt`. In the compiler paste the repo URL, choose **Unleashed**, tap Compile, then copy the `.fap` to `SD Card/apps/Bluetooth/`.
+## Build with GitHub Actions (works from a phone)
+1. Make a GitHub repo and upload `application.fam`, `bt_shortcuts.c`, `bt_shortcuts.png`, `README.md` and `shortcuts.txt` to the **root** (no subfolders).
+2. Add the workflow: **Add file > Create new file**, type the name `.github/workflows/build.yml` (typing the slashes makes the folders), paste the contents of `build.yml` from this zip, and commit.
+3. Open the repo's **Actions** tab. The commit starts a "Build FAP" run. When it goes green, open it and download the artifact at the bottom of the page (a zip containing `bt_shortcuts.fap`).
+4. Copy `bt_shortcuts.fap` to `SD Card/apps/Bluetooth/` using the Flipper mobile app's file manager.
+
+It builds against Unleashed 097 by default. For another version tap **Actions > Build FAP > Run workflow** and enter the number (e.g. `096`). If the run fails, open it and copy the red error text.
