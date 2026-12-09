@@ -13,6 +13,11 @@ A Bluetooth keyboard and mouse shortcut launcher. Pair it to a phone, iPad or la
 | | Right | Arrow-key mode |
 | | Back (tap) | Send the Back key |
 | | Back (hold) | Exit the app |
+| **Keyboard** | D-pad | Move around the keys |
+| | OK | Type the key (on Ctrl / Shift / Alt / Gui: arm it for the next key) |
+| | Hold OK | Type it with Shift (on a modifier: tap that key on its own) |
+| | Back (tap) | Backspace |
+| | Back (hold) | Return to the list |
 | **Arrow mode** | D-pad | Arrow keys (hold = key repeat) |
 | | OK | Enter |
 | | Back (tap) | Send the Back key |
@@ -24,7 +29,10 @@ A Bluetooth keyboard and mouse shortcut launcher. Pair it to a phone, iPad or la
 
 The dot at the top of the list is filled when a device is connected.
 
-Last two list items: **+ New shortcut** and **Unpair devices** (use it when switching between phone / iPad / laptop if one will not connect).
+Last three list items: **+ New shortcut**, **Unpair devices** (use it when switching between phone / iPad / laptop if one will not connect) and **Keyboard**.
+
+## Typing with the keyboard
+Press **Up** once from the top of the list to reach **Keyboard**, then OK. Each key is sent as you press it. `>>` flips to F-keys / navigation and media keys. The top line shows what you have typed recently. Characters assume the connected device uses a US keyboard layout; on a UK layout a few symbols differ (for example Shift+2 gives `"`).
 
 ## Pairing
 1. Open the app, then on your phone/iPad/laptop open Bluetooth settings.
