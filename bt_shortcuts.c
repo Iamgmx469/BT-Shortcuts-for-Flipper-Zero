@@ -65,6 +65,7 @@
 #define STEP_GAP_MS        60
 #define MOUSE_PERIOD_MS    30
 #define LIST_VISIBLE_ROWS  5
+#define LIST_EXTRA_ROWS    3 /* "New shortcut", "Unpair devices", "Keyboard" */
 #define GRID_PAGES         3
 
 /* ------------------------------------------------------------------------- */
@@ -1141,7 +1142,7 @@ static uint16_t arrow_code(InputKey key) {
 }
 
 static void list_input(App* app, const InputEvent* e) {
-    uint8_t total = (uint8_t)(app->count + 3); /* shortcuts + "New", "Unpair", "Keyboard" */
+    uint8_t total = (uint8_t)(app->count + LIST_EXTRA_ROWS);
 
     if(e->key == InputKeyUp && is_nav_event(e)) {
         app->sel = app->sel ? (uint8_t)(app->sel - 1) : (uint8_t)(total - 1);
@@ -1458,7 +1459,7 @@ static void draw_list(App* app, Canvas* canvas) {
     }
     canvas_draw_line(canvas, 0, 10, 127, 10);
 
-    uint8_t total = (uint8_t)(app->count + 2);
+    uint8_t total = (uint8_t)(app->count + LIST_EXTRA_ROWS);
     uint8_t first = 0;
     if(total > LIST_VISIBLE_ROWS) {
         int f = (int)app->sel - 2;
