@@ -44,16 +44,46 @@ iPad/iPhone: mouse mode needs **Settings > Accessibility > Touch > AssistiveTouc
 ## Making a shortcut on the Flipper
 1. In the list choose **+ New shortcut**.
 2. D-pad moves around the on-screen keyboard. OK on **Ctrl / Shift / Alt / Gui** arms that modifier (it gets an outline), OK on a key adds it with the armed modifiers.
-3. Keep adding keys to make a **sequence** (up to 8 steps), e.g. `GUI+R` then `ENTER`.
+3. Keep adding keys to make a **sequence** (up to 12 steps), e.g. `GUI+R` then `ENTER`.
 4. **Back (tap)** undoes (clears armed modifiers, then removes the last step).
 5. **Back (hold)** opens the menu: Save, Name, Delete, Discard.
 6. `>>` (bottom row) flips pages: QWERTY, F-keys and navigation, then media/phone keys (volume, play, brightness, Android Home/Back, Globe).
 7. Leave the name blank and it is named after the keys. Arm a modifier and save with no key to make a modifier-only tap (e.g. just the Windows key).
 
+## Typing text and opening programs (BadUSB style, over Bluetooth)
+A shortcut can mix key presses, `"typed text"` and `WAIT:ms` pauses:
+
+```
+Open Chrome|GUI+R WAIT:600 "chrome" ENTER
+Open YouTube|GUI+R WAIT:600 "https://youtube.com" ENTER
+Open Spotify|GUI+R WAIT:600 "spotify:" ENTER
+Open Notepad|GUI+R WAIT:600 "notepad" ENTER
+Open Calculator|GUI+R WAIT:600 "calc" ENTER
+```
+
+This opens Windows' Run box, waits for it, types the name and presses Enter. If letters go missing or the text lands in the wrong window, make the wait longer (e.g. `WAIT:1200`).
+
+- Set `@layout=UK` or `@layout=US` to match the computer, or symbols like `" @ # \ |` come out wrong.
+- Turn Caps Lock off.
+- Limits: 12 steps, 127 characters of text per shortcut, plain ASCII (no `£`), longest wait 5000.
+- Text steps are added by editing `shortcuts.txt`; the on-Flipper editor keeps them but cannot create them.
+
+## YouTube
+- `YT Play/Pause|K`
+- `YT Forward 10s|L`
+- `YT Back 10s|J`
+- `YT Next Video|SHIFT+N`
+- `YT Fullscreen|F`
+
+Click the YouTube page first so it has focus. `SHIFT+N` goes to the next video. There is no YouTube key for **Skip Ad**; use mouse mode for that.
+
 ## Editing on your phone instead
 Shortcuts are plain text in `SD Card/apps_data/bt_shortcuts/shortcuts.txt`. Edit it with the Flipper mobile app's file manager. The format is explained at the top of the file. Settings in the same file:
 - `@back=ESC` is what the Back button sends. Use `@back=ACBACK` on Android.
 - `@mouse_speed=5` is 1 (slow) to 10 (fast).
+- `@layout=UK` or `US`, for typed text.
+
+If a line cannot be read, the app says **Check shortcuts.txt** and leaves that shortcut out. Saving on the Flipper then keeps the original file as `shortcuts.bak`.
 
 `shortcuts.txt` in this folder is an optional sample.
 
